@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindSpace: أفكارك تبقى sticky notes</title>
+  <meta name="description" content="MindSpace turns what you type or say into sticky notes on a canvas, and connects to Claude over MCP so your assistant can build and read your boards.">
+  <meta property="og:title" content="MindSpace">
+  <meta property="og:description" content="Think out loud. MindSpace sorts it into notes, and Claude can build your boards over MCP.">
+  <meta property="og:image" content="./media/poster.jpg">
+  <meta name="theme-color" content="#F5EDE3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202124" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./media/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="nav.skip">تخطّى للمحتوى</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a href="./" class="brand" aria-label="MindSpace">
+        <img src="./media/logo.png" alt="" width="40" height="40">
+        <span>MindSpace</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#video" data-i18n="nav.video">الفيديو</a>
+        <a href="#features" data-i18n="nav.features">المميزات</a>
+        <a href="#claude" data-i18n="nav.claude">Claude و MCP</a>
+        <a href="#faq" data-i18n="nav.faq">أسئلة</a>
+      </nav>
+      <button type="button" class="chip lang" id="lang" aria-label="English" title="English">English</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero wrap">
+      <div class="hero-text">
+        <span class="tag" data-i18n="hero.tag">بتكتب أو بتتكلم، والباقي علينا</span>
+        <h1 data-i18n="hero.title">فكّر براحتك، وسيب الترتيب علينا.</h1>
+        <p class="lead" data-i18n="hero.lead">MindSpace بيحوّل اللي بتكتبه أو بتقوله لـ sticky notes مترتبة على canvas: أفكار، وتاسكات بمواعيد، وأسئلة، وكل نوتة متوصلة بأصلها. ومتوصل بـ Claude عن طريق MCP، فـ Claude يقدر يبني بوردك ويقراه بنفسه.</p>
+        <div class="ctas">
+          <a href="#video" class="btn primary" data-i18n="hero.watch">اتفرج على الفيديو</a>
+          <a href="#claude" class="btn" data-i18n="hero.mcp">إزاي توصّل Claude</a>
+        </div>
+      </div>
+      <div class="hero-notes" aria-hidden="true">
+        <div class="note n-idea"><b data-i18n="notes.idea.t">رحلة إسكندرية</b><span data-i18n="notes.idea.c">مع أختي، آخر الأسبوع</span><i>IDEA</i></div>
+        <div class="note n-task"><b data-i18n="notes.task.t">احجز القطر</b><span data-i18n="notes.task.c">الجمعة الصبح، 9:00</span><i>TASK</i></div>
+        <div class="note n-question"><b data-i18n="notes.q.t">نروح المتحف؟</b><span data-i18n="notes.q.c">ولا نوفّر الفلوس؟</span><i>QUESTION</i></div>
+        <div class="note n-decision"><b data-i18n="notes.d.t">فندق على الكورنيش</b><span data-i18n="notes.d.c">اتفقنا</span><i>DECISION</i></div>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video" class="wrap block">
+      <div class="video-card">
+        <video controls playsinline preload="metadata" poster="./media/poster.jpg" aria-label="MindSpace intro video">
+          <source src="./media/mindspace-intro.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="caption" data-i18n="video.caption">دقيقتين: الشات في الموقع، و Claude بيبني بورد كامل عن طريق MCP، والـ views، والإعدادات. كل اللي في الفيديو متصوّر من الأبلكيشن الحقيقي.</p>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="wrap block">
+      <h2 data-i18n="features.title">كل اللي محتاجه عشان أفكارك ماتضيعش</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="ico" style="--paper: var(--p-idea)"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4z"/></svg></span>
+          <h3 data-i18n="f.chat.t">اكتب أو اتكلم</h3>
+          <p data-i18n="f.chat.c">قول الفكرة زي ما هي، عربي أو إنجليزي. الـ AI بيقسمها لنوتس لوحده: فكرة، وتاسك، وسؤال، وقرار.</p>
+        </article>
+        <article class="card">
+          <span class="ico" style="--paper: var(--p-task)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <h3 data-i18n="f.views.t">أربع طرق تشوف بيها</h3>
+          <p data-i18n="f.views.c">نفس النوتس على Canvas تحركها بإيدك، أو Mind Map، أو List، أو Calendar.</p>
+        </article>
+        <article class="card">
+          <span class="ico" style="--paper: var(--p-question)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <h3 data-i18n="f.dates.t">بيفهم المواعيد</h3>
+          <p data-i18n="f.dates.c">«بكرة الصبح» أو «السبت» بتتحول لميعاد على النوتة، وتلاقيها في الـ Calendar، ويوصلك تذكير قبلها.</p>
+        </article>
+        <article class="card">
+          <span class="ico" style="--paper: var(--p-decision)"><svg viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M7 7h10v5a5 5 0 0 1-10 0zM12 17v4"/></svg></span>
+          <h3 data-i18n="f.mcp.t">متوصل بـ Claude</h3>
+          <p data-i18n="f.mcp.c">عن طريق MCP: اطلب من Claude يعمل خطة أو يرتب أفكارك، وهو يبني البورد بنفسه في خطوة واحدة.</p>
+        </article>
+        <article class="card">
+          <span class="ico" style="--paper: var(--p-reference)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span>
+          <h3 data-i18n="f.models.t">اختار الموديل</h3>
+          <p data-i18n="f.models.c">في الخطط المدفوعة تختار أي موديل من OpenRouter للكتابة وللفويس.</p>
+        </article>
+        <article class="card">
+          <span class="ico" style="--paper: var(--p-thought)"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+          <h3 data-i18n="f.phone.t">من الموبايل كمان</h3>
+          <p data-i18n="f.phone.c">نفس الأبلكيشن في متصفح الموبايل، بشكل مظبوط على الشاشة الصغيرة.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Claude / MCP -->
+    <section id="claude" class="wrap block">
+      <h2 data-i18n="mcp.title">وصّل Claude في تلات خطوات</h2>
+      <p class="sub" data-i18n="mcp.sub">Claude هو اللي بيفكر ويكتب النوتس، فمش بيتخصم أي credits من رصيدك في MindSpace.</p>
+      <ol class="steps">
+        <li class="card step">
+          <span class="num">1</span>
+          <h3 data-i18n="mcp.s1.t">اعمل token</h3>
+          <p data-i18n="mcp.s1.c">من الإعدادات، جزء Connect AI assistants، اضغط Create token.</p>
+        </li>
+        <li class="card step">
+          <span class="num">2</span>
+          <h3 data-i18n="mcp.s2.t">انسخ الإعدادات</h3>
+          <p data-i18n="mcp.s2.c">الصفحة بتديك الإعدادات جاهزة لـ Claude Code و Claude Desktop و Cursor.</p>
+        </li>
+        <li class="card step">
+          <span class="num">3</span>
+          <h3 data-i18n="mcp.s3.t">اطلب اللي عايزه</h3>
+          <p data-i18n="mcp.s3.c">«اعمل لي خطة لفتح البيكري» أو «إيه اللي لازم أخلصه الأسبوع ده؟». Claude يقرا ويكتب في بوردك.</p>
+        </li>
+      </ol>
+      <div class="code" dir="ltr">
+        <span class="code-label">Claude Code</span>
+        <pre><code>claude mcp add --transport http mindspace https://&lt;your-mindspace&gt;/mcp \
+  --header "Authorization: Bearer &lt;your token&gt;"</code></pre>
+      </div>
+      <div class="flow" aria-label="How it connects">
+        <span class="pill" data-i18n="flow.you">إنت</span><span class="arrow" aria-hidden="true"></span>
+        <span class="pill">Claude</span><span class="arrow" aria-hidden="true"></span>
+        <span class="pill" data-i18n="flow.mcp">سيرفر MCP</span><span class="arrow" aria-hidden="true"></span>
+        <span class="pill">MindSpace API</span><span class="arrow" aria-hidden="true"></span>
+        <span class="pill" data-i18n="flow.board">بوردك</span>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="wrap block">
+      <h2 data-i18n="faq.title">أسئلة</h2>
+      <div class="faq">
+        <details class="card"><summary data-i18n="faq.q1">بيفهم العامية المصري؟</summary><p data-i18n="faq.a1">أيوه. تقدر تكتب أو تتكلم بالعامية أو بالإنجليزي أو الاتنين مع بعض، والنوتس بتطلع باللغة اللي اتكلمت بيها.</p></details>
+        <details class="card"><summary data-i18n="faq.q2">Claude بيصرف من الـ credits بتوعي؟</summary><p data-i18n="faq.a2">لأ. لما Claude يكتب عن طريق MCP، النوتس بتتحفظ زي ما بعتها، من غير ما MindSpace يشغّل الـ AI بتاعه.</p></details>
+        <details class="card"><summary data-i18n="faq.q3">أوصّل أنهي assistants؟</summary><p data-i18n="faq.a3">أي حاجة بتدعم MCP عن طريق HTTP، زي Claude Code و Claude Desktop و Cursor. صفحة الإعدادات بتديك الإعدادات جاهزة للنسخ.</p></details>
+        <details class="card"><summary data-i18n="faq.q4">الـ token يقدر يعمل إيه؟</summary><p data-i18n="faq.a4">يقرا ويكتب في الـ spaces والنوتس بس. مايقدرش يغيّر حسابك ولا الدفع ولا مفاتيحك، وتقدر تلغيه في أي وقت.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span>© 2026 MindSpace</span>
+      <nav aria-label="Legal">
+        <a href="privacy.html" data-i18n="foot.privacy">الخصوصية</a>
+        <a href="terms.html" data-i18n="foot.terms">الشروط</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="./landing.ts"></script>
+</body>
+</html>

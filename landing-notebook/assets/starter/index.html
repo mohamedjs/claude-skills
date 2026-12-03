@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product</title>
+<meta name="description" content="One sentence about the product.">
+<meta property="og:title" content="Product">
+<meta property="og:image" content="media/poster.jpg">
+<meta name="theme-color" content="#F3EEE4">
+<link rel="icon" href="media/logo.png">
+<link rel="stylesheet" href="notebook.css">
+<link rel="stylesheet" href="site.css">
+<script src="marks.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="media/logo.png" alt="" class="logo"><span>Product</span></a>
+    <div class="links">
+      <a href="#watch" data-i18n="nav.watch"></a>
+      <a href="#how" data-i18n="nav.how"></a>
+      <a href="#features" data-i18n="nav.features"></a>
+      <a href="#faq" data-i18n="nav.faq"></a>
+    </div>
+    <div class="nav-actions">
+      <div class="seg" id="lang" role="group" aria-label="Language"><button data-value="en">EN</button><button data-value="ar">ع</button></div>
+      <button class="icon-btn" id="theme" aria-label="Theme">◐</button>
+      <a class="btn primary sm" href="#start" data-i18n="nav.cta"></a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <span class="pill"><span class="dot"></span><span data-i18n="hero.badge"></span></span>
+    <h1 data-i18n-html="hero.title"></h1>
+    <p class="lead" data-i18n="hero.lead"></p>
+    <div class="row">
+      <a class="btn primary big" href="#start" data-i18n="hero.cta"></a>
+      <a class="btn big" href="#watch" data-i18n="hero.watch"></a>
+    </div>
+    <p class="say"><span class="arrow" data-mark="arrow-d" data-mark-delay="900"></span><span class="hand" data-i18n="hero.note"></span></p>
+  </div>
+  <div class="hero-art">
+    <figure class="paper-frame tilt-r"><i class="tape tl"></i><i class="tape tr"></i>
+      <img src="media/poster.jpg" alt="" width="1280" height="720">
+    </figure>
+    <div class="sticky r hero-sticky"><i class="tape top"></i><span data-i18n="hero.sticky"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section" id="watch">
+    <span class="kick" data-i18n="watch.kick"></span>
+    <h2 data-i18n="watch.title"></h2>
+    <p class="sub" data-i18n="watch.sub"></p>
+    <div class="paper-frame tilt-l" id="video-card"><i class="tape tl"></i><i class="tape tr"></i>
+      <video controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/intro.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <span class="kick" data-i18n="how.kick"></span>
+    <h2 data-i18n="how.title"></h2>
+    <div class="flow">
+      <div class="step"><span class="num" data-mark="circle">01</span><h3 data-i18n="how.1.t"></h3><p data-i18n="how.1.d"></p></div>
+      <div class="step"><span class="num" data-mark="circle-r" data-mark-delay="250">02</span><h3 data-i18n="how.2.t"></h3><p data-i18n="how.2.d"></p></div>
+      <div class="step"><span class="num" data-mark="circle" data-mark-delay="500">03</span><h3 data-i18n="how.3.t"></h3><p data-i18n="how.3.d"></p></div>
+    </div>
+    <div class="cmd"><code>npx your-product init</code><button class="copy" data-i18n="copy"></button></div>
+  </section>
+
+  <section class="section" id="features">
+    <span class="kick" data-i18n="feat.kick"></span>
+    <h2 data-i18n="feat.title"></h2>
+    <div class="feats">
+      <div class="feat"><span class="ico">★</span><h3 data-i18n="feat.1.t"></h3><p data-i18n="feat.1.d"></p></div>
+      <div class="feat"><span class="ico">⚡</span><h3 data-i18n="feat.2.t"></h3><p data-i18n="feat.2.d"></p></div>
+      <div class="feat"><span class="ico">✓</span><h3 data-i18n="feat.3.t"></h3><p data-i18n="feat.3.d"></p></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <span class="kick" data-i18n="faq.kick"></span>
+    <h2 data-i18n="faq.title"></h2>
+    <div class="faq">
+      <details class="card"><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.a"></p></details>
+      <details class="card"><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
+    </div>
+  </section>
+
+  <section class="section center" id="start">
+    <h2><span data-mark="underline"><span data-i18n="final.title"></span></span></h2>
+    <p class="lead" data-i18n="final.sub"></p>
+    <a class="btn primary big" href="#" data-i18n="hero.cta"></a>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><p data-i18n="foot"></p></div></footer>
+</body>
+</html>
