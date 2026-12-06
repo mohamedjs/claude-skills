@@ -29,17 +29,28 @@ die() { echo "delegate: $*" >&2; exit 2; }
 # agy-sonnet / agy-opus = Claude hosted inside agy (Antigravity quota), NOT the
 # Claude Code subagent `sonnet`/`opus` (Claude quota). Keep the names distinct.
 case "$MODEL" in
-  flash|default)  MODEL=gemini-3.8-flash-high ;;
+  # Personal Google accounts (run `agy models` to see yours). Free plan: hydrogen only.
+  hydrogen|default) MODEL=gemini-4-hydrogen-high ;;
+  hydrogen-med)   MODEL=gemini-4-hydrogen-medium ;;
+  hydrogen-low)   MODEL=gemini-4-hydrogen-low ;;
+  carbon)         MODEL=gemini-4-carbon-high ;;      # Google AI Pro / Ultra
+  carbon-med)     MODEL=gemini-4-carbon-medium ;;
+  carbon-low)     MODEL=gemini-4-carbon-low ;;
+  neon)           MODEL=gemini-4-neon-high ;;        # Google AI Pro / Ultra
+  neon-med)       MODEL=gemini-4-neon-medium ;;
+  neon-low)       MODEL=gemini-4-neon-low ;;
+  agy-sonnet)     MODEL=claude-sonnet-5-5-high ;;    # Google AI Pro (non-trial) / Ultra
+  agy-sonnet-med) MODEL=claude-sonnet-5-5-medium ;;
+  agy-sonnet-low) MODEL=claude-sonnet-5-5-low ;;
+  agy-opus)       MODEL=claude-opus-5-5-high ;;      # Google AI Pro (non-trial) / Ultra
+  agy-opus-med)   MODEL=claude-opus-5-5-medium ;;
+  # Gemini Enterprise / Google Cloud projects only.
+  flash)          MODEL=gemini-3.8-flash-high ;;
   flash-med)      MODEL=gemini-3.8-flash-medium ;;
   flash-low)      MODEL=gemini-3.8-flash-low ;;
   argon)          MODEL=gemini-4-argon-high ;;
   argon-med)      MODEL=gemini-4-argon-medium ;;
   argon-low)      MODEL=gemini-4-argon-low ;;
-  agy-sonnet)     MODEL=claude-sonnet-5-5-high ;;
-  agy-sonnet-med) MODEL=claude-sonnet-5-5-medium ;;
-  agy-sonnet-low) MODEL=claude-sonnet-5-5-low ;;
-  agy-opus)       MODEL=claude-opus-5-5-high ;;
-  agy-opus-med)   MODEL=claude-opus-5-5-medium ;;
   sonnet|opus|haiku|fable) die "'$MODEL' is a Claude Code subagent: use the Agent tool. For Claude inside agy use agy-sonnet / agy-opus" ;;
 esac
 

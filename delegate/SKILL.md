@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Opus 5.5 orchestrates and picks the best executor per task — Antigravity (agy) models Gemini 4 Argon, Gemini 3.8 Flash, Claude Sonnet 5.5 or Opus 5.5 inside agy, or a Claude Code subagent (Sonnet 5.5 / Haiku). Use when the user says delegate, mentions agy, Antigravity, Argon, Flash 3.8, Sonnet 5.5, Opus 5.5, wants to save Claude usage, or asks which model should do a task.
+description: Opus 5.5 orchestrates and picks the best executor per task — Antigravity (agy) models Gemini 4 Hydrogen, Carbon or Neon, Claude Sonnet 5.5 or Opus 5.5 inside agy, or a Claude Code subagent (Sonnet 5.5 / Haiku). Use when the user says delegate, mentions agy, Antigravity, Hydrogen, Carbon, Neon, Sonnet 5.5, Opus 5.5, wants to save Claude usage, or asks which model should do a task.
 ---
 
 # delegate
@@ -21,7 +21,7 @@ Helper: `~/.claude/skills/delegate/delegate.sh` (always call it by path).
 
 | Pool | Executors | How |
 |---|---|---|
-| **Antigravity** (your Google account) | `flash`, `argon`, `agy-sonnet`, `agy-opus` (+ `-med` / `-low` effort) | `delegate.sh` |
+| **Antigravity** (your Google account) | `hydrogen`, `carbon`, `neon`, `agy-sonnet`, `agy-opus` (+ `-med` / `-low` effort); Enterprise only: `flash`, `argon` | `delegate.sh` |
 | **Claude Code** (this subscription) | `sonnet`, `haiku`, `opus` subagents | Agent tool `model:` override |
 
 Default to the **Antigravity pool** for execution — it keeps Claude Code quota for
@@ -42,41 +42,54 @@ The script refuses `sonnet`/`opus` so a mix-up fails loudly.
 | `agy` | Raw run with manual flags (`DELEGATE_AGY_MODE`, `DELEGATE_AGY_DIR`) | `plan` by default |
 | `claude` | Claude Code subagent via Agent tool | session permissions |
 
+## Which models your plan has
+
+Run `agy models` once. Pick only aliases whose model id is in that list.
+
+| Plan | Aliases you can use |
+|---|---|
+| Free (personal Google account) | `hydrogen` only |
+| Google AI Pro / Ultra | `hydrogen`, `carbon`, `neon`, and `agy-sonnet`, `agy-opus` (Pro: non-trial only) |
+| Gemini Enterprise / Google Cloud project | the above plus `flash`, `argon` |
+
+The default (no alias) is `hydrogen`, because every plan has it.
+
 ## Routing table (task → executor)
 
 | Task | Mode | Model |
 |---|---|---|
 | Plan, architecture, spec, review, final verdict | — | **Opus 5.5 here, never delegated** |
-| Normal feature implementation from a detailed plan | `build` | `flash` |
-| Mechanical/bulk: renames, boilerplate, CRUD, i18n keys, docs, test scaffolds | `build` | `flash-low` / `flash-med` |
-| Subtle logic: concurrency, payments, migrations, auth/security, algorithms | `build` | `argon` from the start |
+| Normal feature implementation from a detailed plan | `build` | `hydrogen` (Pro: `carbon`) |
+| Mechanical/bulk: renames, boilerplate, CRUD, i18n keys, docs, test scaffolds | `build` | `hydrogen-low` / `hydrogen-med` |
+| Subtle logic: concurrency, payments, migrations, auth/security, algorithms | `build` | `neon` from the start (free plan: `hydrogen`, review harder) |
 | UI with design taste, nuanced TypeScript/React refactors, copywriting in code | `build` | `agy-sonnet` |
-| Very hard bug or design-sensitive code where Argon already failed | `reply` | `agy-opus` |
-| Second opinion on a design, read a huge codebase/log | `ask` | `argon` (or `agy-opus` for a Claude-style critique) |
-| Quick factual/read-only check | `ask` | `flash-low` |
+| Very hard bug or design-sensitive code where Neon already failed | `reply` | `agy-opus` |
+| Second opinion on a design, read a huge codebase/log | `ask` | `neon` (or `agy-opus` for a Claude-style critique) |
+| Quick factual/read-only check | `ask` | `hydrogen-low` |
 | Needs MCP/browser/Notion or this conversation's context | `claude` | `sonnet` (simple: `haiku`) |
 | Parallel research whose results you need in this turn | `claude` | `sonnet` ×N in one message |
 
 ### Escalation ladder (on failed review rounds)
 
-`flash-low → flash → argon → agy-sonnet → agy-opus` — move up one rung after **two**
-failed review rounds on the same rung. Use `reply <next-rung>`: switching model family
-inside one conversation is **verified working** (a `claude-sonnet-5-5` conversation was
-continued by `gemini-3.8-flash` via `--conversation`). Only start a fresh `build` if the
-conversation has gone off the rails — add the review notes to the plan's Decisions first.
+`hydrogen-low → hydrogen → carbon → neon → agy-sonnet → agy-opus`. Skip any rung your plan
+does not have. Move up one rung after **two** failed review rounds on the same rung. Use
+`reply <next-rung>`: switching model family inside one conversation works (a Claude
+conversation was continued by a Gemini model via `--conversation`). Only start a fresh
+`build` if the conversation has gone off the rails — add the review notes to the plan's
+Decisions first.
 
 **Quota / rate-limit error from agy:** do not retry the same model; drop to the next
-rung *sideways* (e.g. `argon` busy → `agy-sonnet`; `agy-*` busy → `argon`), or fall back to
+rung *sideways* (e.g. `neon` busy → `agy-sonnet`; `agy-*` busy → `neon`), or fall back to
 a Claude Code `sonnet` subagent if all agy models are limited. Run `agy models` when an
-id fails — the list changes and Argon needs a paid Google AI plan.
+id fails — the list changes with your plan. `agy usage` shows your agy quota.
 
 ### Claude quota guard
 
 If your Claude Code setup shows usage (for example `/usage`), check it before large work and after each review round.
 - **Any window ≥ 85%:** stop using Claude Code subagents; route everything to the agy pool.
-  Send fixes through `reply` instead of editing yourself; use `ask argon` for heavy reading.
+  Send fixes through `reply` instead of editing yourself; use `ask neon` for heavy reading.
 - **Any window ≥ 98%:** hand off. Add `## Handoff` to the plan (done / left / risks), then
-  tell the user to run `agy --model gemini-4-argon-high` and type
+  tell the user to run `agy` (strongest model their plan has) and type
   `/implement-plan docs/NNN-<slug>.md`.
 
 ---
@@ -126,7 +139,7 @@ After implementation passes review, set `Status: Implemented` and note any devia
 accepted, so the doc stays the source of truth for the next `NNN`.
 
 Big task? Split it into independent docs (`NNN`, `NNN+1`, …) and route each to its own model (e.g. backend
-migration → `argon`, UI → `agy-sonnet`, i18n → `flash-low`). Run them one at a time per
+migration → `neon`, UI → `agy-sonnet`, i18n → `hydrogen-low`). Run them one at a time per
 set of files — two executors never touch the same files.
 
 ### 2. Build
@@ -152,7 +165,7 @@ Read the full `git diff` including untracked files. Rerun the acceptance checks 
 exact name and path, does only what §4 says, and follows §6 conventions. Any file the doc
 doesn't list, a rename, or an edit to `docs/` is a rejection — send it back with `reply`.
 If the script prints `WARNING: executor modified the design doc`, restore the doc first.
-Claude commits only when the user asks. Report attribution: "argon implemented X; I
+Claude commits only when the user asks. Report attribution: "neon implemented X; I
 reviewed and fixed Y".
 
 ---

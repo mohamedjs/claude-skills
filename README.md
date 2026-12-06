@@ -6,7 +6,7 @@ work between Claude and Gemini. Each folder is one skill: copy it into
 
 | Skill | What it does |
 |---|---|
-| [`delegate`](delegate/) | Claude plans, a model in Google's Antigravity CLI (`agy`) builds, Claude reviews. Saves your Claude quota for thinking. |
+| [`delegate`](delegate/) | Claude plans, a model in Google's Antigravity CLI (`agy`) builds, Claude reviews. Saves your Claude quota for thinking. Full setup guide (Linux, macOS, Windows/WSL) in [`delegate/README.md`](delegate/). |
 | [`tech-reel-classic`](tech-reel-classic/) | Raw vertical talking-head video → edited tech reel: cleaned voice, cut filler, keyword captions, motion graphics, head popping out of the card. |
 | [`tech-reel-hyperframes`](tech-reel-hyperframes/) | Same look as tech-reel-classic, with springs, scene transitions and text actions. |
 | [`story-reel-notebook`](story-reel-notebook/) | Story / presenter reel: you talk to camera, the reel cuts to real screens on tilted paper cards. |
@@ -44,7 +44,7 @@ chmod +x ~/.claude/skills/delegate/delegate.sh
 - **Tools:** `ffmpeg`, Python 3, Node 18+. Video skills render with
   [HyperFrames](https://github.com/heygen-com/hyperframes) (installed by `npx`).
   `blender-3d-explainer` needs Blender 5.2 on your `PATH`. `delegate` needs the
-  Antigravity CLI `agy`, signed in once.
+  Antigravity CLI `agy`, signed in once: see [`delegate/README.md`](delegate/README.md).
 - **Output folder:** the skills save to `~/videos/<category>/…`. Change the path in
   each `SKILL.md` if you keep videos elsewhere.
 - **API keys** (only for the TTS / transcription scripts): set `GEMINI_API_KEY`,
